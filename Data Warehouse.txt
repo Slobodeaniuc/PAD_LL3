@@ -1,0 +1,70 @@
+Data Warehouse
+
+Avem Interfata RestAPI, comunica cu baza de date.
+Data Warehouse
+
+Folosim NoSQL database.
+Dictionary, column, document, graph, putem alege oricare principalu NoSQL
+
+1 JSON
+2 XML
+Alegem una din acestea doua pentru a transmite date pentru API
+
+API trebuie sa aiba full CRUD
+
+In nici un fel de verb in denumirea la path la API la CRUD!!
+
+Astai nota 5
+
+Acum facem scalabilitate
+Exemplu: daca vrem 3 api inseamna ca avem fiecare cu baza lui de date.
+
+Sincronizare baza de date
+
+Carei sensu la sincronizare?
+Shardering
+
+Cum comunicam cu mai multe api-uri?
+Trebuie gateway
+Introducem ca apiurile sa comunice cu gatewayuri.
+Trebuie singur sa se conecteze
+Trebuie service discover care ajuta api sa conecteze prin el in gateway.
+Off check pentru Service Discover pentru a vedea daca ii viu api-ul in caz ca cade.
+Cum impartim requesturile prin api
+Round row.
+
+Clientul va fi Postman aplicatie, trebuie instalat pe laptop.
+
+Clientul nu trebuie sa stie cate microservicii exista
+Stim doar de gateway.
+
+Prima dificultate
+Pornim simultan microserviciile cu bazele de date.
+
+
+Script care populeaza baza de date mereu sa avem.
+
+Nu conteaza pe ce ii aplicatia tema adica, mancare sau ceva nu conteaza.
+
+Sa nu facem ca totul sa fie privat sa nu fie hidden.
+Sa lasam sa fie deschis sa vedem
+
+Trebuie sa fie un UI in care sa se vada in baza de date.
+
+Cand facem requesturi folosim caching, baza de date mica conectata cu gateway (exemplu Redis, recomandat). Caching expira la un timp.
+
+Gateway gata facut, ocelat, ngx, putem folosi ca sa nu cream manual. Il gasim ca sa contina service discovery in el.
+
+Astai nota 8
+
+Bonus pointuri:
+In docker si kubernetes.
+Sa putem modifica daca vrem prin XML si JSON, sa putem alege ori prin XML ori prin JSON. Adica folosim ambele.
+
+Prioritate- sa avem prioritate pentru requesturi, sa avem o setare sa putem face requesturile sa fie cu prioritate.
+
+Circuit breaker - am trimis request dar nu raspunde, se taie conexiune si transmite conexiune la altul. Gateway trebuie sa tina minte ce se intampla
+
+Replicare baza de date-  aceeasi baza de date sa aiba inca 2, adica backup, daca cade o baza de date trebuie sa decidem care ii master din ele.
+
+Pentru 4 in echipa poti face interfata dar ii irelevant.

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prezentarea laboratorului PAD, în patru capitole de câte cinci minute.">
+<title>Data Warehouse distribuit · PAD</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f0;--ink:#162e2d;--muted:#4c625e;--line:#cfdbd2;--accent:#005e4d;--mint:#dceee2;--dark:#102c2b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.22em}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #bb6c13;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+header{background:var(--dark);color:#f1faf4;padding:1.2rem 0 2.3rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.8rem}
+.tag{font:.75rem var(--mono);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+header .tag{color:#a8e2c4}
+#print{display:none;background:transparent;color:#f1faf4;border:1px solid #71928a;border-radius:8px;padding:.45rem .75rem}
+.js #print{display:block}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.05}
+h1{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:.75rem}
+header p{color:#d2e5df;max-width:64ch;margin-bottom:1.5rem}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.flow b,.flow span{font:.78rem var(--mono)}
+.flow b{padding:.52rem .72rem;border:1px solid #587a73;border-radius:7px;background:#173b38}
+.flow span{color:#a8e2c4}
+nav{margin:1.35rem 0 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+nav a{padding:.85rem 1rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;text-decoration:none;line-height:1.3}
+nav a:hover,nav a[aria-current]{background:var(--mint);border-color:var(--accent)}
+nav small,nav strong{display:block}
+nav small{font:.72rem var(--mono);margin-bottom:.3rem;color:var(--accent)}
+.chapter{margin-bottom:2.5rem;scroll-margin-top:1rem}
+.chapter .tag{color:var(--accent)}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin:.45rem 0 .7rem}
+h3{font-size:1.13rem;margin-bottom:.5rem}
+.intro{max-width:75ch;color:var(--muted);margin-bottom:1.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.card{min-width:0;padding:1.2rem 1.35rem;background:#fff;border:1px solid var(--line);border-radius:13px}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.card li+li{margin-top:.45rem}
+.card ul,.card ol{padding-left:1.35rem}
+.eyebrow{font:.75rem var(--mono);color:var(--accent);margin-bottom:.55rem}
+pre{position:relative;margin:.65rem 0 1rem;padding:.85rem;overflow:auto;border-radius:8px;background:var(--dark);color:#e4f7ed;line-height:1.5}
+code{font-family:var(--mono);font-size:.85em}
+pre code{font-size:.78rem}
+pre:last-child{margin-bottom:0}
+.copy{display:block;margin-left:auto;background:#dceee2;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.2rem .6rem;font-size:.8rem}
+.result,.handoff{border-left:3px solid var(--accent);background:var(--mint);padding:.65rem .85rem}
+.handoff{margin:.95rem 0 0}
+.study{margin-top:1rem;border:1px solid var(--line);border-radius:13px;background:#fff}
+.study summary{padding:.85rem 1.2rem;color:var(--accent);font-weight:700;cursor:pointer}
+.study summary:focus-visible{outline:3px solid #bb6c13;outline-offset:2px;border-radius:8px}
+.study[open] summary{border-bottom:1px solid var(--line)}
+.study-body{padding:1.15rem 1.2rem}
+.study-body h4{font-size:1rem;margin:1rem 0 .35rem}
+.study-body dl{margin:0}
+.study-body dt{font-weight:700;margin-top:.75rem}
+.study-body dd{color:var(--muted);margin:.2rem 0 0}
+.study-body pre:last-child,.study-body p:last-child{margin-bottom:0}
+.comparison th{background:var(--mint)}
+.comparison th[scope="row"]{background:transparent}
+.comparison tbody tr:nth-child(even){background:#f7faf7}
+.comparison td,.comparison th{padding:.6rem;min-width:10ch}
+.study-sources{font-size:.86rem;color:var(--muted)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:.42rem .35rem;border-bottom:1px solid var(--line)}
+td code{white-space:nowrap}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.card{padding:1rem}}
+@media print{body,header,pre{color:#000;background:#fff}header p,header .tag,.flow span{color:#000}nav,#print,.copy,footer{display:none!important}.flow b{background:#fff}.chapter[hidden]{display:block}.chapter{break-before:page}.chapter:first-child{break-before:auto}.grid{display:block}.card{margin-bottom:.5rem}.wrap{width:100%}pre{white-space:pre-wrap;border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="top"><span class="tag">PAD / Ghid de prezentare</span><button type="button" id="print">Tipărește toate capitolele</button></div>
+  <h1>Data Warehouse distribuit</h1>
+  <p>Patru vorbitori, câte cinci minute fiecare. Urmărim o vânzare de la cererea clientului până la documentul stocat, apoi arătăm cum răspunde sistemul la întârzieri și întreruperi. Deschide „Material pentru pregătire” în fiecare capitol pentru exemple și întrebări de susținere. Secțiunea „Comparații și compromisuri” explică avantajele și costurile fiecărei alegeri.</p>
+  <div class="flow" aria-label="Fluxul cererii: client, gateway, API și MongoDB">
+    <b>Client / Postman</b><span aria-hidden="true">→</span><b>Gateway · Redis</b><span aria-hidden="true">→</span><b>API 1 / 2 / 3 · Consul</b><span aria-hidden="true">→</span><b>MongoDB · rs0 / rs1 / rs2</b>
+  </div>
+</div>
+</header>
+<div class="wrap">
+<nav aria-label="Capitolele prezentării">
+  <a href="#arhitectura"><small>01 · Persoana 1</small><strong>Arhitectură și pornire</strong></a>
+  <a href="#rest"><small>02 · Persoana 2</small><strong>REST și CRUD</strong></a>
+  <a href="#mongo"><small>03 · Persoana 3</small><strong>MongoDB și replicare</strong></a>
+  <a href="#gateway"><small>04 · Persoana 4</small><strong>Cache și reziliență</strong></a>
+</nav>
+<main id="capitole">
+<section class="chapter" id="arhitectura" aria-labelledby="titlu-arhitectura">
+<div class="tag">01 / Persoana 1 · minutele 00–05</div>
+<h2 id="titlu-arhitectura" tabindex="-1">Arhitectură și pornire</h2>
+<p class="intro">Cum ajunge clientul la date printr-o singură adresă și cum află gateway-ul care API-uri sunt disponibile.</p>
+<div class="grid">
+  <div class="card">
+    <div class="eyebrow">3 MIN · TEORIE</div>
+    <h3>De la client la shard</h3>
+    <ol>
+      <li><strong>Componente.</strong> Gateway-ul Ocelot primește cererile. Trei API-uri .NET gestionează shard-urile, MongoDB stochează vânzările, Redis reține răspunsuri, iar Consul ține evidența instanțelor API.</li>
+      <li><strong>Descoperirea serviciilor.</strong> Fiecare API se înregistrează ca <code>warehouse-node</code> cu adresă, port și o verificare. Consul apelează <code>/health</code> la 5 secunde. Endpointul verifică accesul la MongoDB. Gateway-ul folosește lista de instanțe sănătoase.</li>
+      <li><strong>Două medii.</strong> Docker Compose publică gateway-ul pe <code>8000</code>. În Kubernetes îl expunem local pe <code>18000</code> prin <code>port-forward</code>. Fiecare mediu își are propriile date și propriul Consul.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="eyebrow">2 MIN · DEMONSTRAȚIE</div>
+    <h3>Arată serviciile și adresele</h3>
+    <p>Înainte de prezentare, rulează <code>./scripts/start.sh</code> și <code>./scripts/seed.sh</code> din rădăcina proiectului. În timpul prezentării, arată starea și portul publicat.</p>
+    <pre><code>docker compose ps
+docker compose port gateway 8080
+curl -fsS 'http://localhost:8500/v1/health/service/warehouse-node?passing=true' |
+  python3 -m json.tool</code></pre>
+    <p class="result">În Consul apar trei instanțe sănătoase. În Kubernetes, din contextul clusterului de laborator, folosește <code>kubectl -n pad-lab3 get pods,svc</code>.</p>
+    <p><a href="http://localhost:8500/ui/">Consul Docker</a> · <a href="http://localhost:18500/ui/">Consul Kubernetes</a> · <a href="http://localhost:18000/api/sales">Gateway Kubernetes</a></p>
+  </div>
+</div>
+<details class="study">
+<summary>Material pentru pregătire · traseul unei cereri și pornirea clusterului</summary>
+<div class="study-body">
+  <h3>Ce înseamnă Data Warehouse în acest laborator?</h3>
+  <p>Aplicația adună înregistrări de vânzări din surse care le trimit prin HTTP, le păstrează în trei shard-uri și calculează rapoarte pe regiuni și categorii. Clientul cere lista sau raportul prin aceeași intrare. În setul de exemplu, raportul combină 12 documente din trei shard-uri.</p>
+  <h4>Traseul unei cereri de raport</h4>
+  <ol>
+    <li>Clientul cere <code>GET /api/sales/reports</code> la gateway. Dacă Redis are răspunsul, gateway-ul îl poate întoarce direct.</li>
+    <li>La o citire fără cache, Ocelot obține instanțele sănătoase din Consul și alege una prin Round Robin. Instanța aleasă citește shard-ul local și cere rezultatele celorlalte API-uri.</li>
+    <li>API-ul combină documentele și calculează totalurile. Dacă lipsește un shard, antetul <code>X-Degraded-Shards</code> indică ce date lipsesc din răspuns.</li>
+  </ol>
+  <h4>Comenzi de rezervă pentru Kubernetes</h4>
+  <p>Cu clusterul de laborator selectat și serviciile instalate, rulează comenzile de mai jos în două terminale separate. Lasă-le deschise pe durata demonstrației. Dintr-un al treilea terminal poți popula datele prin gateway.</p>
+  <pre><code># Terminalul 1
+kubectl -n pad-lab3 port-forward svc/gateway 18000:8080
+
+# Terminalul 2
+kubectl -n pad-lab3 port-forward svc/consul 18500:8500
+
+# Terminalul 3, din rădăcina proiectului
+GATEWAY_URL=http://localhost:18000 ./scripts/seed.sh</code></pre>
+  <h4>Întrebări la susținere</h4>
+  <dl>
+    <dt>Ce se întâmplă dacă oprești un API?</dt>
+    <dd>Instanța dispare din lista sănătoasă a Consul. În Docker, fiecare shard are un singur proces API. Dacă acel proces lipsește, lista poate rămâne disponibilă cu rezultate parțiale, chiar dacă replicile MongoDB ale shard-ului funcționează.</dd>
+    <dt>De ce portul 8080 apare de mai multe ori?</dt>
+    <dd>Containerele și podurile au adrese proprii. Mai multe procese pot asculta intern pe 8080. Clientul folosește portul publicat al gateway-ului, 8000 în Docker sau 18000 prin redirecționarea din Kubernetes.</dd>
+  </dl>
+</div>
+</details>
+<details class="study comparison">
+<summary>Comparații și compromisuri · Docker Compose, Kubernetes și descoperirea serviciilor</summary>
+<div class="study-body">
+  <h3>Unde rulează sistemul și cum găsește backendul?</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Alegere</th><th scope="col">Avantaje</th><th scope="col">Dezavantaje</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Docker Compose</th><td>Un fișier descrie serviciile, rețeaua și porturile. Echipa poate porni rapid laboratorul și vedea logurile cu <code>docker compose logs</code>.</td><td>În instalarea noastră, toate containerele depind de o singură gazdă. Dacă se oprește gazda, toate serviciile din acel mediu se opresc.</td></tr>
+      <tr><th scope="row">Kubernetes</th><td>Deployment menține numărul dorit de poduri API. StatefulSet oferă membrilor MongoDB nume stabile și volume individuale. Un pod înlocuit poate refolosi volumul său.</td><td>Cere un cluster, imagini accesibile și stocare configurată. Clusterul local cu un singur nod ilustrează înlocuirea podurilor, dar o cădere a gazdei îl poate opri integral.</td></tr>
+      <tr><th scope="row">Adrese configurate manual</th><td>Ușor de înțeles când backendurile sunt puține și au adrese stabile.</td><td>Lista trebuie actualizată la schimbări. O adresă prezentă în configurație nu dovedește că aplicația răspunde sau are acces la bază.</td></tr>
+      <tr><th scope="row">Registru Consul</th><td>API-urile își anunță adresele. Gateway-ul poate obține instanțele sănătoase fără să cunoască dinainte numele podurilor.</td><td>Apare o dependență suplimentară. Între oprirea unui API și detectarea ei există o fereastră, iar Consul poate fi și el indisponibil.</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Exemplu de explicat</h4>
+  <p>Folosește Compose pentru pornirea rapidă în fața clasei. În Kubernetes, arată ce se întâmplă când un pod API este înlocuit și primește altă adresă. Instanța nouă se înregistrează în Consul, iar clientul continuă să folosească aceeași adresă a gateway-ului.</p>
+  <p class="study-sources">Referințe · <a href="https://docs.docker.com/compose/how-tos/production/">Docker Compose</a> · <a href="https://kubernetes.io/docs/concepts/workloads/">Kubernetes Workloads</a></p>
+</div>
+</details>
+<p class="handoff"><strong>Predare către persoana 2.</strong> „Avem adresa gateway-ului. Să trimitem acum cereri și să vedem ce face API-ul cu o vânzare.”</p>
+</section>
+
+<section class="chapter" id="rest" aria-labelledby="titlu-rest">
+<div class="tag">02 / Persoana 2 · minutele 05–10</div>
+<h2 id="titlu-rest" tabindex="-1">REST, CRUD și formatele</h2>
+<p class="intro">Aceeași resursă poate fi creată, citită, modificată și ștearsă prin metode HTTP. JSON și XML sunt reprezentări ale aceleiași vânzări.</p>
+<div class="grid">
+  <div class="card">
+    <div class="eyebrow">3 MIN · TEORIE</div>
+    <h3>Contractul API</h3>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Metodă</th><th scope="col">Rută</th><th scope="col">Rezultat</th></tr></thead>
+      <tbody>
+      <tr><td>POST</td><td><code>/api/sales</code></td><td>201 la creare, 409 pentru ID duplicat</td></tr>
+      <tr><td>GET</td><td><code>/api/sales/{id}</code></td><td>200 la citire, 404 dacă lipsește</td></tr>
+      <tr><td>PUT</td><td><code>/api/sales/{id}</code></td><td>200 la înlocuire, 201 dacă ID-ul e nou</td></tr>
+      <tr><td>DELETE</td><td><code>/api/sales/{id}</code></td><td>204 la ștergere</td></tr>
+      </tbody>
+    </table></div>
+    <p><code>Content-Type</code> descrie corpul trimis. <code>Accept</code> cere formatul răspunsului. Pentru XML, rădăcina documentului de intrare este <code>&lt;SaleRecord&gt;</code>.</p>
+    <p><strong>Offset.</strong> Cu o sortare stabilă, <code>offset=10&amp;limit=5</code> ar sări primele 10 rezultate și ar returna cel mult 5. În această versiune lista are filtrele <code>region</code> și <code>category</code>. Paginarea prin offset lipsește din implementarea actuală.</p>
+  </div>
+  <div class="card">
+    <div class="eyebrow">2 MIN · DEMONSTRAȚIE</div>
+    <h3>Scrie în JSON, citește în XML</h3>
+    <p>Rulează fluxul complet cu un ID temporar. În Postman poți repeta și scrierea XML folosind cererile 7 și 9.</p>
+    <pre><code>base=http://localhost:8000/api/sales
+id="demo-crud-$(date +%s)"
+sale='{"region":"EU","category":"Hardware","product":"SSD","quantity":1,"unitPrice":50}'
+
+curl -si -w '\n' -X POST "$base" -H 'Content-Type: application/json' \
+  -d "{\"id\":\"$id\",${sale#\{}"
+curl -si -w '\n' "$base/$id" -H 'Accept: application/xml'
+curl -si -w '\n' -X PUT "$base/$id" -H 'Content-Type: application/json' \
+  -d "${sale/\"quantity\":1/\"quantity\":2}"
+curl -si -w '\n' -X DELETE "$base/$id"
+curl -si -w '\n' "$base/$id"</code></pre>
+    <p class="result">Urmărește <strong>201 → 200 XML → 200 → 204 → 404</strong>. PUT schimbă cantitatea la 2, iar API-ul recalculează totalul.</p>
+  </div>
+</div>
+<details class="study">
+<summary>Material pentru pregătire · contract HTTP, exemple XML și paginare</summary>
+<div class="study-body">
+  <h3>Resurse, identificatori și statusuri</h3>
+  <p>În REST, <code>/api/sales</code> identifică o colecție, iar <code>/api/sales/sale-1001</code> identifică un document. Metoda HTTP exprimă operația. Serverul decide ce răspuns și ce status întoarce în funcție de rezultat.</p>
+  <h4>Cum arată același document în cele două formate?</h4>
+  <div class="grid">
+    <div><strong>JSON</strong><pre><code>{
+  "id": "demo-format",
+  "region": "EU",
+  "category": "Hardware",
+  "product": "SSD",
+  "quantity": 2,
+  "unitPrice": 50
+}</code></pre></div>
+    <div><strong>XML</strong><pre><code>&lt;SaleRecord&gt;
+  &lt;Id&gt;demo-format&lt;/Id&gt;
+  &lt;Region&gt;EU&lt;/Region&gt;
+  &lt;Category&gt;Hardware&lt;/Category&gt;
+  &lt;Product&gt;SSD&lt;/Product&gt;
+  &lt;Quantity&gt;2&lt;/Quantity&gt;
+  &lt;UnitPrice&gt;50&lt;/UnitPrice&gt;
+&lt;/SaleRecord&gt;</code></pre></div>
+  </div>
+  <p>Cu <code>Content-Type: application/xml</code> și <code>Accept: application/json</code>, API-ul poate primi XML și răspunde în JSON. În exemplul de mai sus, totalul se calculează pe server: 2 × 50 = 100.</p>
+  <h4>Filtre și agregare</h4>
+  <p><code>GET /api/sales?region=EU&amp;category=Hardware</code> păstrează documentele care respectă ambele filtre. <code>/api/sales/reports</code> întoarce valori agregate, inclusiv numărul de documente, venitul total și gruparea pe regiuni și categorii.</p>
+  <h4>Întrebări la susținere</h4>
+  <dl>
+    <dt>Care este diferența dintre POST și PUT?</dt>
+    <dd>POST creează o resursă, iar un al doilea POST cu același ID primește 409. PUT aduce resursa identificată în URL la valorile trimise. Poate fi folosit la import: prima cerere poate întoarce 201, următoarea 200, iar ID-ul rămâne unic.</dd>
+    <dt>Unde ai aplica offset și limit dacă ai adăuga paginare?</dt>
+    <dd>După filtrarea, combinarea și sortarea globală a rezultatelor. Dacă fiecare shard sare separat primele 10 documente, pagina finală poate pierde înregistrări care ar fi trebuit să apară.</dd>
+  </dl>
+</div>
+</details>
+<details class="study comparison">
+<summary>Comparații și compromisuri · JSON sau XML, offset sau cursor</summary>
+<div class="study-body">
+  <h3>Formatul răspunsului și navigarea printr-o listă mare</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Alegere</th><th scope="col">Avantaje</th><th scope="col">Dezavantaje</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">JSON</th><td>Exemplul de vânzare este compact. Numerele, obiectele și listele se potrivesc direct cu structurile folosite de clienții web.</td><td>Un client care cere un document XML trebuie să îl convertească. Câmpurile obligatorii și regulile de validare rămân parte din contractul API.</td></tr>
+      <tr><th scope="row">XML</th><td>Poate integra sisteme care schimbă deja documente XML. Oferă elemente, atribute și spații de nume când contractul are nevoie de ele.</td><td>Etichetele de deschidere și închidere fac exemplul mai lung. Clientul trebuie să respecte structura și numele elementelor așteptate.</td></tr>
+      <tr><th scope="row">Paginare cu offset</th><td>Interfața poate sări direct la o poziție. De exemplu, pagina 3 de câte 5 rezultate începe cu <code>offset=10</code>.</td><td>Un offset mare poate costa mai mult. Dacă între pagini se inserează sau se șterg documente, pozițiile se pot deplasa și pot apărea dubluri sau omisiuni.</td></tr>
+      <tr><th scope="row">Paginare cu cursor</th><td>Clientul continuă după ultima cheie de sortare primită. O interogare pe interval poate folosi un index și evita parcurgerea unui offset mare.</td><td>Saltul direct la pagina 10 este mai greu. Serverul trebuie să definească o ordine stabilă, cu un criteriu unic la egalitate, și să gestioneze cursorul.</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Exemplu de explicat</h4>
+  <p>JSON și XML transportă aceleași câmpuri, iar MongoDB stochează în continuare BSON. La cele 12 vânzări de laborator putem arăta lista completă. Dacă am adăuga paginare pentru mii de vânzări, am defini întâi ordinea globală și apoi modul de continuare între pagini. Offset și cursor sunt opțiuni de proiectare pentru o versiune viitoare.</p>
+  <p class="study-sources">Referință · <a href="https://www.mongodb.com/docs/manual/reference/method/cursor.skip/">MongoDB, costul offset-ului și interogări pe interval</a></p>
+</div>
+</details>
+<p class="handoff"><strong>Predare către persoana 3.</strong> „Am văzut vânzarea prin HTTP. Unde este salvată și ce se întâmplă dacă MongoDB pierde un membru?”</p>
+</section>
+
+<section class="chapter" id="mongo" aria-labelledby="titlu-mongo">
+<div class="tag">03 / Persoana 3 · minutele 10–15</div>
+<h2 id="titlu-mongo" tabindex="-1">MongoDB, shard-uri și replicare</h2>
+<p class="intro">Aplicația împarte vânzările între trei shard-uri. În interiorul fiecărui shard, trei membri MongoDB păstrează copii ale acelorași documente.</p>
+<div class="grid">
+  <div class="card">
+    <div class="eyebrow">3 MIN · TEORIE</div>
+    <h3>Distribuirea și sincronizarea datelor</h3>
+    <ol>
+      <li><strong>Documente BSON.</strong> Baza se numește <code>warehouse</code>, colecția <code>sales</code>. Un document are <code>_id</code>, produs, regiune, cantitate, preț și shard. Prețul este stocat ca <code>Decimal128</code>.</li>
+      <li><strong>Sharding în aplicație.</strong> <code>FNV-1a(id) % 3</code> alege shard-ul. API-ul contactat poate redirecționa către proprietarul documentului. O listă agregă rezultatele din toate shard-urile disponibile.</li>
+      <li><strong>Replicare și alegere.</strong> PRIMARY primește scrierile. SECONDARY preiau operațiile din <code>oplog</code>. Prioritățile <code>2, 1, 1</code> favorizează primul membru. Dacă acesta se oprește, cei doi membri rămași pot alege un PRIMARY nou. În timpul alegerii pot apărea erori temporare.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="eyebrow">2 MIN · DEMONSTRAȚIE</div>
+    <h3>Deschide un document și simulează o cădere</h3>
+    <p><a href="http://localhost:8081/db/warehouse/sales">Shard 0</a> · <a href="http://localhost:8082/db/warehouse/sales">Shard 1</a> · <a href="http://localhost:8083/db/warehouse/sales">Shard 2</a></p>
+    <pre><code>docker exec pad-mongo-s0-1 mongosh --quiet warehouse \
+  --eval 'printjson(db.sales.findOne())'
+
+docker exec pad-mongo-s0-2 mongosh --quiet \
+  --eval 'print(db.hello().primary); printjson(rs.conf().members.map(m=&gt;[m.host,m.priority]))'</code></pre>
+    <p>Dacă primul membru este PRIMARY, oprește-l, așteaptă alegerea și repetă comanda de stare. Verifică raportul, apoi repornește membrul.</p>
+    <pre><code>docker stop pad-mongo-s0-1
+# Verifică noul PRIMARY cu comanda de mai sus.
+curl -H 'Cache-Control: no-cache' \
+  http://localhost:8000/api/sales/reports
+docker start pad-mongo-s0-1</code></pre>
+    <p class="result">În test, al doilea membru a devenit PRIMARY. După alegere, raportul a afișat toate cele 12 vânzări de exemplu.</p>
+  </div>
+</div>
+<details class="study">
+<summary>Material pentru pregătire · modelul MongoDB, oplog și alegeri</summary>
+<div class="study-body">
+  <h3>Ce se împarte și ce se copiază?</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Mecanism</th><th scope="col">Datele</th><th scope="col">Scopul</th></tr></thead>
+    <tbody>
+      <tr><td>Sharding</td><td>Documente diferite în rs0, rs1 și rs2</td><td>Distribuie datele între trei baze logice</td></tr>
+      <tr><td>Replicare</td><td>Copii ale aceluiași shard pe trei membri</td><td>Menține datele disponibile dacă un membru cade</td></tr>
+    </tbody>
+  </table></div>
+  <p>În test, rs0 a avut 3 vânzări, rs1 a avut 4 și rs2 a avut 5. Gateway-ul vede 12 vânzări distincte. Cei nouă membri MongoDB formează trei seturi de replici independente, fiecare cu propriul PRIMARY.</p>
+  <h4>De la scriere la replică</h4>
+  <ol>
+    <li>ID-ul vânzării determină shard-ul. Driverul MongoDB trimite scrierea la PRIMARY din replica set-ul acelui shard.</li>
+    <li>PRIMARY înregistrează operația în <code>oplog</code>. Membrii SECONDARY copiază și aplică operațiile. Pot rămâne temporar în urmă, în funcție de încărcare și rețea.</li>
+    <li>Când un membru repornește, recuperează operațiile lipsă dacă acestea sunt disponibile în jurnal. Dacă pierde PRIMARY-ul, setul are nevoie de cel puțin doi membri cu vot pentru a alege altul.</li>
+  </ol>
+  <h4>Arată starea și timpul ultimei operații</h4>
+  <pre><code>docker exec pad-mongo-s0-2 mongosh --quiet   --eval 'printjson(rs.status().members.map(m=&gt;({nume:m.name,stare:m.stateStr,ultimaOperatie:m.optimeDate})))'</code></pre>
+  <h4>Întrebări la susținere</h4>
+  <dl>
+    <dt>Poate rs1 prelua datele din rs0 dacă rs0 pierde majoritatea?</dt>
+    <dd>Documentele din rs0 aparțin acelui set. rs1 poate răspunde pentru documentele sale. Disponibilitatea scrierilor pe rs0 depinde de recuperarea majorității în rs0.</dd>
+    <dt>Ce diferență este între prioritatea 2 din MongoDB și HIGH în gateway?</dt>
+    <dd>Prioritatea MongoDB influențează alegerea unui membru PRIMARY. HIGH stabilește când o cerere HTTP în așteptare primește un slot liber.</dd>
+  </dl>
+</div>
+</details>
+<details class="study comparison">
+<summary>Comparații și compromisuri · o singură bază, replicare și sharding</summary>
+<div class="study-body">
+  <h3>Ce problemă rezolvă fiecare configurație?</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Alegere</th><th scope="col">Avantaje</th><th scope="col">Dezavantaje</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Un singur MongoDB</th><td>Configurare și depanare simple. O citire globală se face într-un singur loc.</td><td>Toate datele și operațiile depind de un singur proces. Dacă procesul se oprește, citirile și scrierile se opresc.</td></tr>
+      <tr><th scope="row">Un replica set cu 3 membri</th><td>Toți membrii au datele aceluiași set. Dacă un membru cade și rămâne majoritatea, un PRIMARY poate fi ales din membrii eligibili.</td><td>Consumă stocare pentru copii și trafic pentru sincronizare. Scrierile depind de PRIMARY, iar alegerea lui poate întrerupe temporar scrierile.</td></tr>
+      <tr><th scope="row">3 shard-uri, câte un membru</th><td>Documentele sunt împărțite. Un ID poate fi căutat direct în shard-ul determinat de hash.</td><td>Dacă un membru cade, datele shard-ului său devin indisponibile. Rapoartele globale trebuie să adune rezultate din mai multe locuri.</td></tr>
+      <tr><th scope="row">3 shard-uri × 3 membri · laboratorul</th><td>Combină distribuirea documentelor cu posibilitatea de alegere a unui nou PRIMARY în fiecare shard.</td><td>Nouă procese MongoDB de configurat și monitorizat. Dacă un set pierde majoritatea, celelalte shard-uri nu îi pot prelua datele. Schimbarea numărului de shard-uri necesită migrare, deoarece schimbarea divizorului din <code>hash % număr_sharduri</code> poate schimba proprietarul unui ID.</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Exemplu de explicat</h4>
+  <p>Dacă se oprește un membru din <code>rs0</code>, urmărești alegerea în acel set. Dacă se oprește procesul <code>api-1</code> din Compose, cele trei replici MongoDB ale shard-ului pot funcționa, dar cererile prin API pot pierde datele acelui shard. Cele două situații verifică straturi diferite de disponibilitate.</p>
+  <p class="study-sources">Referință · <a href="https://www.mongodb.com/docs/manual/replication/">MongoDB Replication</a></p>
+</div>
+</details>
+<p class="handoff"><strong>Predare către persoana 4.</strong> „MongoDB a ales o nouă replică primară. Vedem acum cum reacționează gateway-ul la schimbări de date și la un API lent.”</p>
+</section>
+
+<section class="chapter" id="gateway" aria-labelledby="titlu-gateway">
+<div class="tag">04 / Persoana 4 · minutele 15–20</div>
+<h2 id="titlu-gateway" tabindex="-1">Cache, prioritate și Smart Proxy</h2>
+<p class="intro">Gateway-ul refolosește răspunsurile, ordonează cererile care așteaptă și poate reîncerca citirile când un API eșuează.</p>
+<div class="grid">
+  <div class="card">
+    <div class="eyebrow">3 MIN · TEORIE</div>
+    <h3>Deciziile gateway-ului</h3>
+    <ol>
+      <li><strong>Cache și invalidare.</strong> Cheia Redis include ruta, parametrii, <code>Accept</code> și generația. Un GET complet produce <code>MISS</code>, următorul poate fi <code>HIT</code> timp de 30 s. La un POST/PUT/DELETE reușit prin gateway, acesta incrementează generația. Un GET început mai devreme poate scrie doar în generația veche, care expiră. Modificările directe în MongoDB devin vizibile la expirarea cache-ului sau prin <code>no-cache</code>.</li>
+      <li><strong>Coadă cu prioritate.</strong> La două sloturi ocupate, cererile care așteaptă sunt preluate în ordinea HIGH, NORMAL, LOW. Cele în execuție își păstrează slotul.</li>
+      <li><strong>Smart Proxy și Circuit Breaker.</strong> Clientul păstrează conexiunea cu gateway-ul, iar Ocelot alege un API prin Round Robin. Circuit Breaker (Polly) suspendă temporar apelurile spre o instanță cu prea multe erori. O citire poate fi reîncercată pe un alt API. Scrierile cu rezultat incert nu sunt reluate automat.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="eyebrow">2 MIN · DEMONSTRAȚIE</div>
+    <h3>Arată răspunsurile din cache și coada</h3>
+    <pre><code>url="http://localhost:8000/api/sales?region=EU&amp;demo=$(date +%s)"
+for i in 1 2; do
+  curl -fsS -D - -o /dev/null "$url" | grep -i '^X-Cache'
+done
+
+./scripts/demo-priority.sh</code></pre>
+    <p class="result">Așteaptă <strong>MISS → HIT</strong>. În demo-ul cu coadă, cererile HIGH sunt preluate înaintea celor NORMAL și LOW care așteaptă.</p>
+    <p><strong>Rezervă pentru întrebări.</strong> Cererea 12 din Postman simulează un API lent. Repet-o până vezi <code>X-Failover-From</code> și <code>X-Failover-Attempts</code>. Pentru dovada invalidării și a failover-ului, rulează <code>python3 scripts/verify-integration.py</code>.</p>
+  </div>
+</div>
+<details class="study">
+<summary>Material pentru pregătire · cache pas cu pas și diagnosticarea failover-ului</summary>
+<div class="study-body">
+  <h3>Cum află cache-ul că Warehouse s-a schimbat?</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Pas</th><th scope="col">Ce face gateway-ul</th><th scope="col">Ce vezi</th></tr></thead>
+    <tbody>
+      <tr><td>1. Primul GET</td><td>Caută în generația 7, citește API-ul și salvează răspunsul cu TTL</td><td><code>X-Cache: MISS</code></td></tr>
+      <tr><td>2. Același GET</td><td>Servește corpul din Redis dacă intrarea încă există</td><td><code>X-Cache: HIT</code> și TTL rămas</td></tr>
+      <tr><td>3. PUT reușit</td><td>Primește status 2xx și incrementează contorul Redis înainte de a returna răspunsul</td><td>Generația trece de la 7 la 8</td></tr>
+      <tr><td>4. GET după PUT</td><td>Caută în generația 8 și încarcă rezultatul actualizat</td><td><code>X-Cache: MISS</code> cu date noi</td></tr>
+    </tbody>
+  </table></div>
+  <p>Numerele 7 și 8 sunt ilustrative. Poți vedea contorul cu <code>docker exec pad-redis redis-cli GET cache:v2:generation</code> înainte și după un PUT din demonstrația persoanei 2. Scrierea invalidează răspunsurile din generația veche, inclusiv listele și rapoartele. Dacă Redis nu poate confirma invalidarea, proiectul continuă să răspundă și o intrare veche poate rămâne până la expirare.</p>
+  <h4>Cum se combină Consul, timeout-ul și Circuit Breaker?</h4>
+  <p>Consul verifică periodic dacă instanța este disponibilă. Polly urmărește cum se comportă instanța în cererile reale. Un apel are implicit 2,5 s pe încercare. Într-o fereastră de 30 s, circuitul se poate deschide dacă au fost cel puțin două rezultate și minimum 50% sunt eșecuri. Circuitul stă deschis aproximativ 10 s, apoi o cerere de probă decide dacă instanța poate primi iar trafic.</p>
+  <pre><code>for i in 1 2 3; do
+  curl -sS -D - -o /dev/null http://localhost:8000/api/sales     -H 'Cache-Control: no-cache'     -H 'X-Simulate-Fail-Node: api-1'     -H 'X-Simulate-Delay-Ms: 4000' |
+    grep -Ei '^(HTTP/|X-Served-By:|X-Failover-)'
+done</code></pre>
+  <p>Când cererea ajunge la API-ul lent, verifică statusul și anteturile <code>X-Failover-From</code> și <code>X-Failover-Attempts</code>. Un răspuns obținut prin alt API arată reîncercarea. Pentru starea circuitului, poți consulta separat logurile gateway-ului.</p>
+  <h4>Întrebări la susținere</h4>
+  <dl>
+    <dt>De ce nu vedem Round Robin dacă toate GET-urile sunt HIT?</dt>
+    <dd>Redis răspunde înainte de rutarea către API. <code>X-Served-By</code> indică instanța care a produs răspunsul salvat. Adaugă <code>Cache-Control: no-cache</code> ca să observi selecția curentă.</dd>
+    <dt>De ce nu reîncearcă gateway-ul automat un POST care a expirat?</dt>
+    <dd>API-ul poate să fi scris datele înainte ca răspunsul să expire. Repetarea fără verificare ar face incertă starea operației. Clientul poate citi resursa după ID pentru a verifica rezultatul.</dd>
+  </dl>
+</div>
+</details>
+<details class="study comparison">
+<summary>Comparații și compromisuri · cache, coadă și tratarea erorilor</summary>
+<div class="study-body">
+  <h3>Câtă viteză câștigăm și ce complexitate adăugăm?</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Alegere</th><th scope="col">Avantaje</th><th scope="col">Dezavantaje</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Citire directă din API</th><td>Rezultatul vine din interogarea curentă. Nu trebuie urmărită valabilitatea răspunsurilor din Redis.</td><td>Cererile identice repetă interogarea și, pentru un raport global, pot contacta din nou toate shard-urile.</td></tr>
+      <tr><th scope="row">Cache cu TTL simplu</th><td>Scade numărul de interogări identice. Cheile expiră automat după un interval.</td><td>O modificare poate rămâne invizibilă până la expirare. Un TTL scurt reduce intervalul, dar provoacă mai multe citiri din API.</td></tr>
+      <tr><th scope="row">Cache cu TTL și generație · laboratorul</th><td>După o scriere confirmată prin gateway, citirile noi trec la generația nouă. Funcționează și pentru liste, filtre și rapoarte afectate de aceeași scriere.</td><td>O singură scriere invalidează și răspunsuri pe care nu le-a afectat. Scrierile dese reduc șansele de HIT. O editare directă în MongoDB nu incrementează generația.</td></tr>
+      <tr><th scope="row">FIFO sau prioritate</th><td>FIFO servește cererile în ordinea sosirii. Coada cu prioritate permite unei cereri HIGH să primească următorul slot înaintea unei cereri LOW aflate deja în coadă.</td><td>În FIFO, o cerere urgentă poate aștepta după cereri obișnuite. Cu prioritate strictă, un flux continuu de cereri HIGH poate prelungi așteptarea celor LOW.</td></tr>
+      <tr><th scope="row">Retry și Circuit Breaker</th><td>Retry recuperează o citire dacă o altă instanță răspunde. Circuit Breaker reduce încercările repetate către instanța cu erori.</td><td>Încercările suplimentare consumă timp și pot încărca celelalte API-uri. Un circuit deschis poate ține temporar o instanță în afara traficului, chiar dacă ea și-a revenit între timp.</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Exemplu de explicat</h4>
+  <p>Două GET-uri identice pentru același raport pot produce MISS și apoi HIT. După un PUT, prima citire a raportului trebuie să-l recalculeze. Dacă în acel moment un API este lent, o citire poate fi reîncercată prin alt API. Cache-ul gestionează refolosirea răspunsului, iar circuitul gestionează apelurile către instanțe care eșuează.</p>
+  <p class="study-sources">Referințe · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">Cache-Aside</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Circuit Breaker</a></p>
+</div>
+</details>
+<p class="handoff"><strong>Ultima replică.</strong> „Alegerea unui PRIMARY protejează shard-ul, iar Consul și Circuit Breaker ajută gateway-ul să gestioneze instanțele API indisponibile.”</p>
+</section>
+</main>
+<footer>Laborator PAD · 20 minute · 4 vorbitori · Comenzile Docker se rulează din rădăcina proiectului.</footer>
+</div>
+<script>
+const chapters = [...document.querySelectorAll('.chapter')];
+const links = [...document.querySelectorAll('nav a')];
+
+function showChapter(moveFocus = false) {
+  const active = chapters.find(chapter => '#' + chapter.id === location.hash) || chapters[0];
+  chapters.forEach(chapter => { chapter.hidden = chapter !== active; });
+  links.forEach(link => {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  if (moveFocus) {
+    active.querySelector('h2').focus({preventScroll: true});
+    active.scrollIntoView();
+  }
+}
+
+document.documentElement.classList.add('js');
+showChapter();
+window.addEventListener('hashchange', () => showChapter(true));
+const studyPanels = [...document.querySelectorAll('.study')];
+let closedBeforePrint = [];
+window.addEventListener('beforeprint', () => {
+  closedBeforePrint = studyPanels.filter(panel => !panel.open);
+  closedBeforePrint.forEach(panel => { panel.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  closedBeforePrint.forEach(panel => { panel.open = false; });
+  closedBeforePrint = [];
+});
+document.getElementById('print').addEventListener('click', () => window.print());
+
+if (navigator.clipboard && window.isSecureContext) {
+  document.querySelectorAll('pre').forEach(block => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = 'Copiază';
+    let reset;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(block.querySelector('code').textContent);
+        button.textContent = 'Copiat';
+      } catch {
+        button.textContent = 'Selectează comanda';
+      }
+      reset = setTimeout(() => { button.textContent = 'Copiază'; }, 1800);
+    });
+    block.before(button);
+  });
+}
+</script>
+</body>
+</html>

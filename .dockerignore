@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.git/
+.nuget/
+tests/
+docs/
+postman/
+k8s/
